@@ -1,0 +1,53 @@
+{
+ "rules": {
+  ".read": false,
+  ".write": false,
+  "crm": {
+   "apts": {
+    ".read": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).exists() && (root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('role').val() === 'admin' || (!root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('objs').exists() || (root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('objs/main').val() === 1 || root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('objs/main').val() === 2)))",
+    ".write": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).exists() && (root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('role').val() === 'admin' || (!root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('objs').exists() || root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('objs/main').val() === 1))"
+   },
+   "pays": {
+    ".read": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).exists() && (root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('role').val() === 'admin' || (!root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('objs').exists() || (root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('objs/main').val() === 1 || root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('objs/main').val() === 2)))",
+    ".write": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).exists() && (root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('role').val() === 'admin' || (!root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('objs').exists() || root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('objs/main').val() === 1))"
+   },
+   "users": {
+    ".read": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).exists()",
+    ".write": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('role').val() === 'admin'"
+   },
+   "set": {
+    ".read": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).exists()",
+    ".write": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('role').val() === 'admin'"
+   },
+   "objs": {
+    ".read": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).exists()",
+    ".write": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('role').val() === 'admin'"
+   },
+   "pko": {
+    ".read": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).exists()",
+    ".write": "(auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('role').val() === 'admin') || (auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).exists() && newData.isNumber() && (!data.exists() || newData.val() >= data.val()))"
+   },
+   "brand": {
+    ".read": true,
+    ".write": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('role').val() === 'admin'"
+   }
+  },
+  "objs": {
+   "$ob": {
+    ".write": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('role').val() === 'admin'",
+    "apts": {
+     ".read": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).exists() && (root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('role').val() === 'admin' || (root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('objs').child($ob).val() === 1 || root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('objs').child($ob).val() === 2))",
+     ".write": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).exists() && (root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('role').val() === 'admin' || root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('objs').child($ob).val() === 1)"
+    },
+    "pays": {
+     ".read": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).exists() && (root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('role').val() === 'admin' || (root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('objs').child($ob).val() === 1 || root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('objs').child($ob).val() === 2))",
+     ".write": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).exists() && (root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('role').val() === 'admin' || root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('objs').child($ob).val() === 1)"
+    }
+   }
+  },
+  "fin": {
+   ".read": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('role').val() === 'admin'",
+   ".write": "auth != null && auth.token.email != null && auth.token.email.endsWith('@sharshara-crm.app') && root.child('crm/users/u'+auth.token.email.replace('@sharshara-crm.app','').toLowerCase()).child('role').val() === 'admin'"
+  }
+ }
+}
