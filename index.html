@@ -24,7 +24,7 @@ return{theme:{extend:{colors:{slate:r(x=>'n'+Math.max(100,x),A),blue:g,emerald:g
 :root[data-theme=dark]{color-scheme:dark;
 --n950:15 23 18;--n900:23 34 27;--n800:44 59 50;--n700:64 82 71;--n600:108 127 115;--n500:143 161 150;--n400:167 183 173;--n300:199 211 203;--n200:226 234 228;--n100:243 247 244;
 --g6:42 118 80;--g5:52 138 95;--g4:118 201 156;--g3:137 212 171;--y5:217 166 60;--y3:233 192 106;--r6:190 66 44;--r4:240 142 122;
---page:#0F1712;--sold:#2E8757;--inst:#D9A63C;--late:#CC4028;--free:#506257;
+--page:#0F1712;--sold:#2E8757;--inst:#CB9630;--late:#CC4028;--free:#506257;
 --c-sold:#276C48;--c-sold-t:#F3FAF6;--c-inst:#3A3118;--c-inst-b:#6F5B28;--c-inst-t:#F6E7C1;--c-free:#17221B;--c-free-b:#40524A;--track:#2C3B32;--wall:#131D17}
 *,::before,::after{box-sizing:border-box}button{background:none;border:0 solid;padding:0;font:inherit;color:inherit;cursor:pointer}h1,h2,h3,p,dl,dd{margin:0}
 html{-webkit-text-size-adjust:100%}
@@ -47,7 +47,9 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid rgb
 .nav div+div{margin-top:10px;padding-top:10px;border-top:1px solid #1F4030}
 .nav button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;text-align:left;font-size:14.5px;line-height:1.25;padding:9px 10px;border-radius:4px;color:#D5E2D9}
 .nav button:hover{background:#143824;color:#fff}
-.nav button[aria-current]{background:#1B4A31;color:#fff;font-weight:500;box-shadow:inset 3px 0 0 #E0B04A}
+.nav button[aria-current]{position:relative;background:#1B4A31;color:#fff;font-weight:500}
+.nav button[aria-current]::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:4px 0 0 4px;background:#E0B04A}
+.nav .mv::before{animation:nv .3s cubic-bezier(.3,.8,.3,1)}
 .nav i{font-style:normal;font-size:13px;font-variant-numeric:tabular-nums;color:#A9C0B1}
 .nav i.bad{color:#FFB6A3}
 .who{padding:14px 20px 18px;border-top:1px solid #1F4030;font-size:13px;color:#A9C0B1}
@@ -113,9 +115,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid rgb
 .col{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center;outline-offset:-2px}
 .col>i{display:block;width:62%;max-width:24px;border-radius:3px 3px 0 0}
 .col:hover>i,.col:focus>i{filter:brightness(1.15)}
-.col::after{content:attr(data-tip);position:absolute;bottom:calc(100% - 26px);left:50%;transform:translateX(-50%);background:rgb(var(--n100));color:rgb(var(--n900));font-size:13px;padding:4px 8px;border-radius:3px;white-space:nowrap;opacity:0;pointer-events:none;z-index:5}
-.col:hover::after,.col:focus::after{opacity:1}
-.col:first-child::after{left:0;transform:none}.col:nth-last-child(-n+2)::after{left:auto;right:0;transform:none}
+#tip{position:fixed;z-index:80;background:rgb(var(--n100));color:rgb(var(--n900));font-size:13px;line-height:1.45;padding:5px 9px;border-radius:3px;white-space:pre;pointer-events:none}
 .xl{display:flex;margin:6px 0 0 52px;font-size:12px;color:rgb(var(--n500))}
 .xl span{flex:1;text-align:center;white-space:nowrap}
 .sb{display:grid;grid-template-columns:62px minmax(0,1fr) 84px;gap:10px;align-items:center;font-size:13.5px;color:rgb(var(--n400))}
@@ -127,6 +127,26 @@ button.li:hover span:first-child{text-decoration:underline}
 .li b{font-weight:600;color:rgb(var(--n100));font-variant-numeric:tabular-nums;text-align:right}
 .li small{font-size:13px;color:rgb(var(--n500))}
 .li small+small{text-align:right}
+.col.two{gap:2px}.col.two>i{width:36%;max-width:14px}
+.plot>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.col.ln::before{content:'';position:absolute;top:0;bottom:0;left:50%;border-left:1px solid rgb(var(--n600));opacity:0}
+.col.ln>b{position:absolute;left:50%;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;box-shadow:0 0 0 2px rgb(var(--n900));opacity:0}
+.col.ln:hover::before,.col.ln:focus::before,.col.ln:hover>b,.col.ln:focus>b,.col.ln:first-child>b{opacity:1}
+.xl span{min-width:0}.xl.few span{display:flex;justify-content:center;visibility:visible!important}.xl.few span:first-child{justify-content:flex-start}
+.hbs{display:grid;gap:14px}
+.hb p{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:5px}.hb p b{font-weight:600;color:rgb(var(--n100));text-align:right;font-variant-numeric:tabular-nums}
+.hb>div{display:flex;gap:2px;height:16px}.hb>div>i{border-radius:2px;min-width:2px}
+/* ---------- движение ---------- */
+@keyframes pg{from{opacity:0;transform:translateY(var(--dy,14px))}}
+@keyframes fd{from{opacity:0}}
+@keyframes nv{from{transform:translateY(var(--ny))}}
+@keyframes gy{from{transform:scaleY(0)}}
+@keyframes gx{from{clip-path:inset(-20px 100% -20px 0)}to{clip-path:inset(-20px 0 -20px 0)}}
+@keyframes sl{from{transform:translateX(60px);opacity:0}}
+#view.in{animation:pg .28s cubic-bezier(.2,.7,.2,1)}.top h1.in{animation:fd .28s}
+#view.grow .col>i{transform-origin:bottom;animation:gy .55s cubic-bezier(.2,.7,.2,1) backwards}
+#view.grow .plot>svg{animation:gx .7s ease-out}#view.grow .seg,#view.grow .sb>div,#view.grow .hb>div,#view.grow .cell>i>i{animation:gx .55s cubic-bezier(.2,.7,.2,1)}
+.dw.in{animation:fd .2s}.dw.in>section{animation:sl .26s cubic-bezier(.2,.7,.2,1)}
 /* ---------- таблицы ---------- */
 table.rt th{font-size:13px;white-space:nowrap}
 table.rt td{font-variant-numeric:tabular-nums}
@@ -176,7 +196,7 @@ table.act tr:hover td:last-child{background:rgb(var(--n950))}
 input,select,textarea{font-size:16px!important}
 table.rt thead{display:none}table.rt,table.rt tbody{display:block}table.rt tr{display:block;padding:10px 14px;border-bottom:1px solid rgb(var(--n800))}table.act td:last-child{position:static}table.rt td,table.rt .nm,table.rt .nw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0!important;text-align:right;white-space:normal}table.rt td::before{content:attr(data-l);color:rgb(var(--n400));text-align:left;flex-shrink:0}table.rt td:not([data-l])::before{content:none}}
 @media(pointer:coarse){button:not(.cell):not(.note button){min-height:36px}}
-@media(prefers-reduced-motion:reduce){.side{transition:none}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body><div id="app"></div><div id="modal"></div><div id="modal2"></div>
@@ -560,12 +580,17 @@ let SWB=false;async function switchOb(id,to){if(id===OB){if(to)go(to);return tru
 const normA=o=>Object.values(o||{}).map(x=>({name:'',phone:'',mgr:'',start:'',down:0,paid:0,term:12,day:10,rooms:2,...x})).sort((a,b)=>a.fl-b.fl||a.n-b.n),normP=o=>Object.values(o||{}).map(p=>({client:'',mgr:'',pos:'',by:'',...p}));
 // посчитать что-то по другому объекту теми же формулами, что и по открытому
 function withOb(id,f){if(id===OB)return f();const k=[OB,apts,pays],R=RAW[id];OB=id;apts=normA(R.apts);pays=normP(R.pays);try{return f()}finally{[OB,apts,pays]=k}}
+// строка на объект: длина полосы относительно самого большого, части внутри
+const hbars=(L,mx)=>`<div class="hbs">${L.map(o=>`<div class="hb" title="${esc(o.n+': '+o.P.map(p=>p.l+' '+p.t).join(', '))}"><p><span>${esc(o.n)}</span><b>${o.t}</b></p><div>${o.P.map(p=>p.v>0?`<i style="width:${p.v/(mx||o.s)*100}%;background:${p.c}"></i>`:'').join('')}</div></div>`).join('')}</div>`,lgd=L=>`<div class="note mt-4 flex flex-wrap gap-x-5">${L.map(([l,c])=>`<span><i class="key" style="background:${c}"></i>${l}</span>`).join('')}</div>`;
 const ALLH=['Объект','Квартир','Продано','Рассрочка','Свободно','Стоимость','Поступило','Остаток долга','Просрочено','Ждём за 30 дней'],allH=()=>can('tab_dash')?ALLH:ALLH.slice(0,5);
-function all(){const H=allH(),T=H.slice(1).map(()=>0),bad=[],rows=[];obIds().forEach(id=>{const R=RAW[id];if(id!==OB&&(!R||R.err||!R.a||!R.p)){bad.push(obName(id)+(R&&R.err?' (нет доступа по правилам Firebase)':' (загружается)'));return}
+function all(){const H=allH(),T=H.slice(1).map(()=>0),bad=[],rows=[],money=can('tab_dash'),G=[],R12=back(per),X6=expM(6,()=>false);obIds().forEach(id=>{const R=RAW[id];if(id!==OB&&(!R||R.err||!R.a||!R.p)){bad.push(obName(id)+(R&&R.err?' (нет доступа по правилам Firebase)':' (загружается)'));return}
   const v=withOb(id,()=>{const m=sums(),n=k=>apts.filter(a=>st(a)===k).length;return[apts.length,n('sold'),n('inst'),n('free'),m.fund,m.got,m.debt,apts.reduce((s,a)=>{const o=overdue(a);return s+(o?o.short:0)},0),soon(30).reduce((s,r)=>s+r.rem,0)].slice(0,H.length-1)});v.forEach((x,i)=>T[i]+=x);
+  G.push({n:obName(id),v});if(money)withOb(id,()=>{recM(per).forEach((x,i)=>R12[i].v+=x.v);expM(6).forEach((x,i)=>X6[i].v+=x.v)});
   const M=v.map((x,i)=>i<4?x:fm(x));if(v[7])M[7]=`<span class="text-red-400">${M[7]}</span>`;rows.push([`<button class="text-left font-medium text-blue-400 hover:underline" onclick="switchOb('${id}','chess')">${esc(obName(id))}</button>`+(lvl(me,id)===2?' <span class="text-xs text-slate-500">только просмотр</span>':''),...M])});
  if(rows.length>1)rows.push(['<b>Всего</b>',...T.map((x,i)=>`<b>${i<4?x:fm(x)}</b>`)]);
- return `${bad.length?`<p class="note mb-3 !text-orange-300">Не вошли в итог: ${esc(bad.join(', '))}.</p>`:''}${tbl(H,rows)}<p class="note mt-3">Нажмите на название, чтобы открыть объект. Показаны только объекты, к которым у вас есть доступ.</p>`}
+ const C3=['var(--sold)','var(--inst)','var(--free)'],charts=()=>`<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">${card('Квартиры по объектам',hbars(G.map(o=>({n:o.n,t:'занято '+pct(o.v[1]+o.v[2],o.v[0]),s:o.v[0],P:[['продано',1],['рассрочка',2],['свободно',3]].map(([l,k],i)=>({l,v:o.v[k],t:o.v[k],c:C3[i]}))})))+lgd([['продано',C3[0]],['рассрочка',C3[1]],['свободно',C3[2]]]))}${money?card('Деньги по объектам',hbars(G.map(o=>{const fr=Math.max(0,o.v[4]-o.v[5]-o.v[6]);return{n:o.n,t:fm(o.v[4]),P:[['поступило',o.v[5]],['долг',o.v[6]],['свободные квартиры',fr]].map(([l,v],i)=>({l,v,t:fm(v),c:C3[i]}))}}),Math.max(...G.map(o=>Math.max(o.v[4],o.v[5]+o.v[6]))))+lgd([['поступило',C3[0]],['долг',C3[1]],['свободные квартиры',C3[2]]]))
+ +card('Поступления по месяцам',vbars(R12,'var(--sold)'),'Все объекты, за '+per+' месяцев '+fm(R12.reduce((s,x)=>s+x.v,0)))+card('Ожидаемые поступления',vbars(X6,'var(--inst)'),'Все объекты: просроченное, этот и следующие 5 месяцев'):''}</div>`;
+ return `${bad.length?`<p class="note mb-3 !text-orange-300">Не вошли в итог: ${esc(bad.join(', '))}.</p>`:''}${tbl(H,rows)}${charts()}<p class="note mt-3">Нажмите на название, чтобы открыть объект. Показаны только объекты, к которым у вас есть доступ.</p>`}
 function setLvl(i,id,v){if(!isAdmin())return;const u=users[i],o={};obSort(OBJS).forEach(k=>{o[k]=lvl(u,k)});o[id]=+v;u.objs=o;saved(sv(),'Доступ изменён');draw()}
 function accUI(){const O=obSort(OBJS),L=users.map((u,i)=>[u,i]).filter(([u])=>u.role!=='admin');return `<div class="${C} p-5 mt-4"><h3 class="font-semibold mb-1">Доступ к объектам</h3><p class="text-sm text-slate-500 mb-3">«Работа» даёт права роли сотрудника. «Просмотр» запрещает менять что-либо на этом объекте. Администраторам открыты все объекты.</p>${tbl(['Сотрудник',...O.map(id=>esc(obName(id)))],L.map(([u,i])=>[esc(u.name),...O.map(id=>`<select class="${IN} !w-auto !py-1" aria-label="${esc(u.name)}, ${esc(obName(id))}" onchange="setLvl(${i},'${id}',this.value)">${[[0,'Нет доступа'],[2,'Просмотр'],[1,'Работа']].map(([v,l])=>`<option value="${v}" ${lvl(u,id)===v?'selected':''}>${l}</option>`).join('')}</select>`)]),'Все сотрудники сейчас администраторы')}</div>`}
 const CODE_RE=/^[0-9A-Za-zА-Яа-яЁё]{1,6}$/;
@@ -674,12 +699,18 @@ function metrics(){const m=sums();return `<dl class="pn facts mb-4"><div><dt>Ф�
 function navUI(T){const n7=soon(7).length,lt=apts.filter(overdue).length,cnt={next:n7?`<i title="К оплате за 7 дней">${n7}</i>`:'',late:lt?`<i class="bad" title="Договоров с просрочкой">${lt}</i>`:''};
  return `<aside class="side"><div class="brand">${LOGO}<div><b>${esc(S.company)}</b>${obIds().length>1?'':`<span>${esc(obName())}</span>`}</div></div>${obIds().length>1?`<label class="obs"><span>Объект</span><select onchange="switchOb(this.value,tab==='all'?'chess':undefined)">${tab==='all'?'<option value="" selected disabled>Выберите объект</option>':''}${obIds().map(id=>`<option value="${id}" ${id===OB&&tab!=='all'?'selected':''}>${esc(obName(id))}</option>`).join('')}</select></label>`:''}<nav class="nav" aria-label="Разделы">${[0,1,2].map(g=>T.filter(x=>x[2]===g)).filter(L=>L.length).map(L=>`<div>${L.map(([k,n])=>`<button onclick="go('${k}')" ${tab===k?'aria-current="page"':''}><span>${n}</span>${cnt[k]||''}</button>`).join('')}</div>`).join('')}</nav>
  <div class="who"><b>${esc(me.name)}</b>${esc(me.pos||(roleOf(me.role)||{name:me.role}).name)}<br><button onclick="menu(false);chPass()">Сменить пароль</button><button onclick="logout()">Выйти</button></div></aside>`}
-function draw(){document.title=S.company+' — CRM';if(!me)return loginView();const T=TABS();if(!T.some(x=>x[0]===tab))tab=T.find(x=>x[0]!=='all')[0];const nm=T.find(x=>x[0]===tab)[1],sd=$('.side'),sy=sd?sd.scrollTop:0,op=!!$('#sh.open')&&draw.t===tab;draw.t=tab;
- const mf_=mfBar(),ex=['all','owners','inst','next','late','log'].includes(tab)&&can('export')?`<div class="flex gap-2 ml-auto"><button onclick="exportPDF()" class="${BT2}">Скачать PDF</button><button onclick="exportXLSX()" class="${BT2}">Скачать Excel</button></div>`:'';
+function draw(){document.title=S.company+' — CRM';if(!me)return loginView();const T=TABS();if(!T.some(x=>x[0]===tab))tab=T.find(x=>x[0]!=='all')[0];const nm=T.find(x=>x[0]===tab)[1],sd=$('.side'),sy=sd?sd.scrollTop:0,op=!!$('#sh.open')&&draw.t===tab;draw.t=tab;const od=$('.nav [aria-current]'),oy=od?od.offsetTop:null,K1=[tab,OB,tab==='set'?ss:'',tab==='tpl'?ts:''].join(),K2=[K1,per,cur,mf].join(),nK=draw.k1!==K1,nC=draw.k2!==K2;draw.k1=K1;draw.k2=K2;
+ const mf_=mfBar()+(tab==='dash'||(tab==='all'&&can('tab_dash'))?perSw():''),ex=['all','owners','inst','next','late','log'].includes(tab)&&can('export')?`<div class="flex gap-2 ml-auto"><button onclick="exportPDF()" class="${BT2}">Скачать PDF</button><button onclick="exportXLSX()" class="${BT2}">Скачать Excel</button></div>`:'';
  $('#app').innerHTML=`<div class="mbar"><button onclick="menu(true)">Меню</button><span class="truncate">${esc(tab==='all'?'Все объекты':obName())}</span></div><div class="sh ${op?'open':''}" id="sh">${navUI(T)}<div class="veil" onclick="menu(false)"></div>
  <main class="cont"><div class="top"><div><h1>${nm}</h1>${obIds().length>1&&tab!=='all'?`<p class="note mt-1">${esc(obName())}${canWork()?'':', только просмотр'}</p>`:canWork()?'':'<p class="note mt-1">Только просмотр</p>'}</div><div class="tools">${themeSw()}<div class="sw" role="group" aria-label="Валюта просмотра">${[['TJS','Сомони'],['USD','Доллары']].map(([c,l])=>`<button aria-pressed="${cur===c}" onclick="cur='${c}';sv();draw()" title="Курс: 1 $ = ${S.rate} c.">${l}</button>`).join('')}</div></div></div>
  ${mf_||ex?`<div class="bar">${mf_}${ex}</div>`:''}<div id="view"></div></main></div>`;
- $('#view').innerHTML=({all,chess,dash,owners,inst,next,late,log,tpl,set})[tab]();if(sy)$('.side').scrollTop=sy;if(tab==='chess')grid();if(tab==='tpl')tplRestore()}
+ $('#view').innerHTML=({all,chess,dash,owners,inst,next,late,log,tpl,set})[tab]();if(sy)$('.side').scrollTop=sy;if(tab==='chess')grid();if(tab==='tpl')tplRestore();const tp=$('#tip');if(tp)tp.remove();moveIn(nK,nC,oy)}
+// движение только при смене раздела, объекта или периода; обновление данных из облака экран не дёргает
+function moveIn(page,chart,oy){const v=$('#view'),n=$('.nav [aria-current]'),up=n&&oy!==null&&n.offsetTop<oy;if(page){v.classList.add('in');v.style.setProperty('--dy',(up?-14:14)+'px');$('.top h1').classList.add('in');if(n&&oy!==null&&n.offsetTop!==oy){n.style.setProperty('--ny',oy-n.offsetTop+'px');n.classList.add('mv')}}if(chart)v.classList.add('grow');if(page||chart)setTimeout(()=>{v.classList.remove('in','grow')},900)}
+// подсказка у столбца графика, не выходит за край экрана
+function tipAt(e){const c=e.target.closest&&e.target.closest('[data-tip]');let t=$('#tip');if(!c){if(t)t.remove();return}if(!t){t=document.createElement('div');t.id='tip';document.body.appendChild(t)}t.textContent=c.dataset.tip;const r=c.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(6,Math.min(document.documentElement.clientWidth-w-6,r.left+r.width/2-w/2))+'px';t.style.top=Math.max(6,r.top-h-4)+'px'}
+['pointerover','focusin'].forEach(k=>document.addEventListener(k,tipAt));['scroll','focusout'].forEach(k=>addEventListener(k,()=>{const t=$('#tip');if(t)t.remove()},true));
+new MutationObserver(()=>{const d=$('#modal .dw');if(d&&!moveIn.m)d.classList.add('in');moveIn.m=!!d}).observe($('#modal'),{childList:true});
 const NW=/^(Телефон|Статус|Просрочки|Просрочка|Дата|Кв\.)$/,NUMC=/^(Квартир|Продано|Рассрочка|Свободно|Поступило|Просрочено|Ждём за 30 дней|Стоимость|Оплачено|Остаток долга|Взнос\/мес|Взнос|К оплате|Сумма|Сумма договоров|Собираемость|Долг|Сумма долга|За 30 дней|Договоров|Площадь)$/;
 const tbl=(h,rows,none)=>`<div class="${C} overflow-x-auto"><table class="rt w-full text-sm ${h[h.length-1]===''?'act':''}"><thead class="text-slate-400 text-left border-b border-slate-700"><tr>${h.map(x=>`<th class="px-3 py-2.5 font-medium ${NUMC.test(x)?'nm':''}">${x}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr class="border-b border-slate-800/60 hover:bg-slate-950">${r.map((c,i)=>`<td class="px-3 py-2.5 ${NUMC.test(h[i])?'nm':NW.test(h[i])?'nw':''}" data-l="${esc(h[i]||'')}">${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}" class="px-4 py-10 text-center text-slate-500">${none||'Пока нет записей'}</td></tr>`}</tbody></table></div>`;
 const link=n=>`<button class="text-blue-400 hover:underline" onclick="openApt(${n})">№${n}</button>`;
@@ -695,8 +726,29 @@ const mk_=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),dn=(x,k)
 const card=(t,b,sub='',cl='')=>`<section class="pn p-5 ${cl}"><h2>${t}</h2>${sub?`<p class="note mb-3">${sub}</p>`:'<div class="mb-3"></div>'}${b}</section>`;
 // одна величина, разбитая на части: полоса и подписи под ней
 function segbar(P){const T=P.reduce((s,p)=>s+p.v,0);return `<div class="seg mb-3" aria-hidden="true">${P.filter(p=>p.v>0).map(p=>{const w=p.v/T*100;return `<span class="${['','d','e'][p.d||0]}" style="flex:${p.v} 0 0;background:${p.c}">${w>9?Math.round(w)+'%':''}</span>`}).join('')}</div><div class="rows">${P.map(p=>`<i class="key" style="background:${p.c};margin:0"></i><span>${p.l}</span><b>${p.t}</b><em>${pct(p.v,T)}</em>`).join('')}</div>`}
-function vbars(d,color){const mx=Math.max(...d.map(x=>view(x.v)),0);if(!mx)return'<p class="note py-8">Пока нет данных для графика.</p>';const p=10**Math.floor(Math.log10(mx)),tp=[1,1.5,2,3,4,5,8,10].map(k=>k*p).find(k=>k>=mx*.999),T=cur==='USD'?tp*S.rate:tp;
- return `<div class="plot">${[1,.5,0].map(k=>`<u style="top:${(1-k)*100}%"><s>${k?shortM(T*k):'0'}</s></u>`).join('')}<div class="cols">${d.map(x=>`<div class="col" tabindex="0" role="img" aria-label="${esc(x.f||x.l)}: ${fm(x.v)}" data-tip="${esc(x.f||x.l)}: ${fm(x.v)}"><i style="height:${x.v/T*100}%;min-height:${x.v?2:0}px;background:${x.c||color}"></i></div>`).join('')}</div></div><div class="xl">${d.map(x=>`<span>${x.l}</span>`).join('')}</div>`}
+// шкала с круглым верхом; T в сомони
+const topOf=mx=>{const p=10**Math.floor(Math.log10(mx));return[1,1.5,2,3,4,5,8,10].map(k=>k*p).find(k=>k>=mx*.999)},NOD='<p class="note py-8">Пока нет данных для графика.</p>';
+const plot=(d,ticks,body)=>`<div class="plot">${ticks.map(([p,l])=>`<u style="top:${100-p}%"><s>${l}</s></u>`).join('')}${body}</div><div class="xl ${d.length>14?'few':''}">${(q=>d.map((x,i)=>`<span>${i%q?'':x.l}</span>`))(d.length>14?Math.ceil(d.length/5):1).join('')}</div>`;
+const mTicks=T=>[1,.5,0].map(k=>[k*100,k?shortM(T*k):'0']),colT=(x,tip,b,c='')=>`<div class="col ${c}" tabindex="0" role="img" aria-label="${esc(tip.replace(/\n/g,'; '))}" data-tip="${esc(tip)}">${b}</div>`,barI=(v,T,c)=>`<i style="height:${v/T*100}%;min-height:${v>0?2:0}px;background:${c}"></i>`;
+const mTop=vs=>{const mx=Math.max(...vs.map(view),0);return mx>0?(cur==='USD'?topOf(mx)*S.rate:topOf(mx)):0};
+function vbars(d,color){const T=mTop(d.map(x=>x.v));return T?plot(d,mTicks(T),`<div class="cols">${d.map(x=>colT(x,(x.f||x.l)+': '+fm(x.v),barI(x.v,T,x.c||color))).join('')}</div>`):NOD}
+function nbars(d,color){const mx=Math.max(...d.map(x=>x.v),0);if(!mx)return NOD;const T=mx<4?mx:Math.ceil(mx/2)*2;return plot(d,(mx<4?[...Array(mx+1).keys()].reverse():[T,T/2,0]).map(k=>[k/T*100,k]),`<div class="cols">${d.map(x=>colT(x,(x.f||x.l)+': '+x.v+' '+pl(x.v,'договор','договора','договоров'),barI(x.v,T,color))).join('')}</div>`)}
+// две величины рядом: d[].v и d[].w
+function pbars(d,[l1,c1],[l2,c2]){const T=mTop(d.flatMap(x=>[x.v,x.w]));return T?`<div class="note flex flex-wrap gap-x-5">${[[l1,c1],[l2,c2]].map(([l,c])=>`<span><i class="key" style="background:${c}"></i>${l}</span>`).join('')}</div>`+plot(d,mTicks(T),`<div class="cols">${d.map(x=>colT(x,`${x.f}\n${l1}: ${fm(x.v)}\n${l2}: ${fm(x.w)}`,barI(x.v,T,c1)+barI(x.w,T,c2),'two')).join('')}</div>`):NOD}
+function area(d,color){const T=mTop(d.map(x=>x.v));if(!T)return NOD;const P=d.map((x,i)=>[(i+.5)/d.length*100,100-x.v/T*100]),L=P.map(p=>p.map(v=>+v.toFixed(2)).join(',')).join(' ');
+ return plot(d,mTicks(T),`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="${P[0][0]},100 ${L} ${P.at(-1)[0]},100" fill="${color}" opacity=".13"/><polyline points="${L}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div class="cols">${d.map(x=>colT(x,x.f+': '+fm(x.v),`<b style="bottom:${x.v/T*100}%;background:${color}"></b>`,'ln')).join('')}</div>`)}
+// ---------- данные графиков; ok отбирает квартиры, считается по открытому объекту (см. withOb) ----------
+let per=12;const MN=(d)=>({k:mk_(d),l:MSH[d.getMonth()],f:MSH[d.getMonth()]+' '+d.getFullYear()}),back=n=>{const T=today0();return[...Array(n)].map((_,i)=>{const m=MN(new Date(T.getFullYear(),T.getMonth()-n+1+i,1));return{...m,l:n>14?m.l+' '+m.k.slice(2,4):m.l,v:0}})},addV=(M,k,v,f='v')=>{const m=M.find(x=>x.k===k);if(m)m[f]+=v};
+function recM(n,ok=()=>true){const M=back(n),s=new Set(apts.filter(ok).map(a=>a.n));pays.forEach(p=>{if(s.has(p.apt))addV(M,mk_(new Date(p.date)),payT(p))});return M}
+function dealM(n,ok=()=>true){const M=back(n);apts.filter(a=>st(a)!=='free'&&a.start&&ok(a)).forEach(a=>addV(M,a.start.slice(0,7),1));return M}
+// план и факт только по действующим рассрочкам: у оплаченных досрочно график уже ничего не значит
+function planM(n,ok=()=>true){const M=back(n).map(x=>({...x,w:0})),L=apts.filter(a=>st(a)==='inst'&&a.start&&ok(a)),s=new Set(L.map(a=>a.n));L.forEach(a=>dues(a).forEach(x=>addV(M,mk_(x.d),x.amt)));pays.forEach(p=>{if(s.has(p.apt))addV(M,mk_(new Date(p.date)),payT(p),'w')});return M}
+// сколько ещё не внесено: просрочено (k='over') и по месяцам вперёд
+function expM(n,ok=()=>true){const T=today0(),M=[{k:'over',l:'долг',f:'Уже просрочено',v:0,c:'var(--late)'},...[...Array(n)].map((_,i)=>({...MN(new Date(T.getFullYear(),T.getMonth()+i,1)),v:0}))];
+ apts.filter(a=>st(a)==='inst'&&a.start&&ok(a)).forEach(a=>{let prev=0;const c=cov(a);dues(a).forEach(x=>{const un=Math.max(0,x.cum-Math.max(c,prev));prev=x.cum;if(un)addV(M,x.d<T?'over':mk_(x.d),un)})});return M}
+// остаток долга на конец каждого месяца, если платить по графику; просроченное считается внесённым в этом месяце
+function debtM(ok=()=>true){const E=expM(120,ok);let left=E.reduce((s,x)=>s+x.v,0),R=[{l:'сейчас',f:'Сейчас',v:left}];left-=E[0].v;for(const x of E.slice(1)){left=Math.max(0,left-x.v);R.push({l:x.l+' '+x.k.slice(2,4),f:'Конец месяца, '+x.f,v:left<1?0:left});if(left<1)break}return R}
+const perSw=()=>`<div class="flex items-center gap-2"><span class="note">Месяцев на графиках</span><div class="sw" role="group" aria-label="Сколько месяцев показать">${[6,12,24].map(n=>`<button aria-pressed="${per===n}" onclick="per=${n};draw()">${n}</button>`).join('')}</div></div>`;
 const sbar=(l,a,b,c,n)=>`<div class="sb" title="${l}: продано ${a}, рассрочка ${b}, свободно ${c}"><span>${l}</span><div>${[[a,'var(--sold)'],[b,'var(--inst)'],[c,'var(--free)']].map(([v,col])=>v?`<i style="flex:${v} 0 0;background:${col}"></i>`:'').join('')}</div><span>${a} / ${b} / ${c}</span></div>`;
 const MSH=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
 function mgrStats(){const M={},g=l=>M[l]||(M[l]={l,n:0,sold:0,sum:0,paid:0,debt:0,late:0,lateSum:0,k30:0}),T=today0(),since=new Date(T);since.setDate(since.getDate()-30);
@@ -705,11 +757,7 @@ function mgrStats(){const M={},g=l=>M[l]||(M[l]={l,n:0,sold:0,sum:0,paid:0,debt:
 function mgrBlock(){const L=mgrStats();return `<section class="lg:col-span-2 mt-2"><h2 class="h2">Работа менеджеров</h2><p class="note mb-3">Все договоры, фильтр по менеджеру на эту таблицу не влияет</p>${tbl(['Менеджер','Договоров','Сумма договоров','Оплачено','Собираемость','Долг','Просрочки','За 30 дней'],L.map(m=>[`<b>${esc(m.l?mgrName(m.l):'Без менеджера')}</b>`,`${m.n} <span class="text-xs text-slate-500">(продано ${m.sold})</span>`,fm(m.sum),fm(m.paid),m.sum?(m.paid/m.sum*100).toFixed(0)+'%':'—',fm(m.debt),m.late?`<span class="text-red-400">${m.late} на ${fm(m.lateSum)}</span>`:'нет',m.k30]))}</section>`}
 function dash(){const T=today0(),A=apts.filter(mfOk),PP=pays.filter(p=>A.some(a=>a.n===p.apt)),N=A.length,S0=x=>A.filter(a=>st(a)===x),free=S0('free'),inst=S0('inst'),sold=S0('sold'),occ=A.filter(a=>st(a)!=='free'),sum=(L,f)=>L.reduce((s,a)=>s+f(a),0);
  const fundPaid=sum(A,paidT),debt=sum(inst,debtOf),freeV=sum(free,total),cT=sum(occ,total),cA=sum(occ,a=>a.area),late=A.map(a=>[a,overdue(a)]).filter(x=>x[1]);
- const mo=[...Array(12)].map((_,i)=>{const d=new Date(T.getFullYear(),T.getMonth()-11+i,1);return{k:mk_(d),l:MSH[d.getMonth()],f:MSH[d.getMonth()]+' '+d.getFullYear(),v:0}});
- PP.forEach(p=>{const m=mo.find(x=>x.k===mk_(new Date(p.date)));if(m)m.v+=payT(p)});const cm=mo[11].v,pm=mo[10].v,delta=pm?Math.round((cm-pm)/pm*100):null;
- const ex={over:0};const keys=[...Array(6)].map((_,i)=>mk_(new Date(T.getFullYear(),T.getMonth()+i,1)));keys.forEach(k=>ex[k]=0);
- inst.filter(a=>a.start).forEach(a=>{let prev=0;const c=cov(a);dues(a).forEach(x=>{const un=Math.max(0,x.cum-Math.max(c,prev));prev=x.cum;if(!un)return;if(x.d<T)ex.over+=un;else{const k=mk_(x.d);if(k in ex)ex[k]+=un}})});
- const exd=[{l:'долг',f:'Уже просрочено',v:ex.over,c:'var(--late)'},...keys.map(k=>({l:MSH[+k.slice(5)-1],f:MSH[+k.slice(5)-1]+' '+k.slice(0,4),v:ex[k]}))];
+ const mo=recM(per,mfOk),m2=recM(2,mfOk),cm=m2[1].v,pm=m2[0].v,delta=pm?Math.round((cm-pm)/pm*100):null,exd=expM(6,mfOk),pf=planM(per,mfOk),nd=dealM(per,mfOk),dl=debtM(mfOk);
  const ages=[['1–7 дней',1,7],['8–30 дней',8,30],['31–60 дней',31,60],['Больше 60 дней',61,1e9]].map(([l,lo,hi])=>{const L=late.filter(x=>x[1].days>=lo&&x[1].days<=hi);return{l,n:L.length,v:L.reduce((s,x)=>s+x[1].short,0)}});
  const top=[...late].sort((x,y)=>y[1].short-x[1].short).slice(0,5),lateT=late.reduce((s,x)=>s+x[1].short,0),nx=soon(14,mfOk);
  const mg={};PP.forEach(p=>{mg[p.mgr]=(mg[p.mgr]||0)+payT(p)});const mgl=Object.entries(mg).sort((x,y)=>y[1]-x[1]).slice(0,6);
@@ -723,12 +771,16 @@ function dash(){const T=today0(),A=apts.filter(mfOk),PP=pays.filter(p=>A.some(a=
  <div><h2 class="h2 mb-3">Стоимость: ${fm(fundPaid+debt+freeV)}</h2>${segbar([{l:'Поступило',v:fundPaid,t:fm(fundPaid),c:'var(--sold)'},{l:'Долг по рассрочкам',v:debt,t:fm(debt),c:'var(--inst)',d:1},{l:'Свободные квартиры',v:freeV,t:fm(freeV),c:'var(--free)',d:2}])}</div></div></section>
  ${card('Предстоящие платежи',nx.length?nx.slice(0,5).map(r=>`<button class="li" onclick="openApt(${r.a.n})"><span>№${r.a.n} ${esc(r.a.name)}</span><b>${fm(r.rem)}</b><small>${fd(r.x.d)}, ${inDays(r.x.d)}</small></button>`).join('')+all('next'):'<p class="note">В ближайшие две недели платежей по графику нет.</p>',nx.length?'За 14 дней ждём '+fm(nx.reduce((s,r)=>s+r.rem,0))+', '+nx.length+' '+pl(nx.length,'платёж','платежа','платежей'):'')}
  ${card('Просрочки',late.length?top.map(([a,o])=>`<button class="li" onclick="openApt(${a.n})"><span>№${a.n} ${esc(a.name)}</span><b class="!text-red-400">${fm(o.short)}</b><small>просрочка ${o.days} дн.</small></button>`).join('')+all('late'):'<p class="note">Просрочек нет, все платят по графику.</p>',late.length?'Не заплатили вовремя '+fm(lateT)+', '+late.length+' '+pl(late.length,'договор','договора','договоров'):'')}
- ${card('Поступления по месяцам',vbars(mo,'var(--sold)'),'За 12 месяцев '+fm(mo.reduce((s,x)=>s+x.v,0)))}
- ${card('Ожидаемые поступления',vbars(exd,'var(--inst)'),'По графикам рассрочек: просроченное и следующие 6 месяцев')}
+ ${card('Поступления по месяцам',vbars(mo,'var(--sold)'),'За '+per+' месяцев '+fm(mo.reduce((s,x)=>s+x.v,0)))}
+ ${card('Ожидаемые поступления',vbars(exd,'var(--inst)'),'По графикам рассрочек: просроченное, этот и следующие 5 месяцев')}
+ ${card('План и факт по рассрочкам',pbars(pf,['По графику','var(--inst)'],['Поступило','var(--sold)']),'Только действующие рассрочки. План этого месяца указан целиком')}
+ ${card('Как будет уменьшаться долг',area(dl,'var(--inst)'),dl.length>1&&dl[0].v?'Если все заплатят по графику, долг закроется: '+dl.at(-1).f.replace('Конец месяца, ',''):'')}
+ ${card('Новые договоры',nbars(nd,'var(--sold)'),'За '+per+' месяцев '+nd.reduce((s,x)=>s+x.v,0)+', расторгнутые не считаются')}
+ ${card('Возраст просрочек',ages.map(g=>`<div class="li"><span>${g.l}</span><b>${g.v?fm(g.v):'нет'}</b>${g.n?`<small>${g.n} ${pl(g.n,'договор','договора','договоров')}</small>`:''}</div>`).join(''))}
  ${card('Показатели продаж',K('Средняя сумма договора',occ.length?fm(cT/occ.length):'—','по всем договорам')+K('Цена м²',cA?fm(cT/cA):'—','фактическая, по договорам')+K('Собираемость',cT?pct(fundPaid,cT):'—','оплачено от суммы договоров')+K('Платят без просрочек',inst.length?Math.round((inst.length-late.length)/inst.length*100)+'%':'—','с долгом '+late.length+' из '+inst.length+' рассрочек')+K('Новых договоров',k30,'за последние 30 дней')+K('Поступило в этом месяце',fm(cm),delta===null?'за прошлый месяц данных нет':(delta>=0?'+':'')+delta+'% к прошлому месяцу'))}
  ${card('Квартиры по этажам',`<div class="space-y-1.5">${fls.map(f=>sbar(f<0?'Цоколь':f+' этаж',...cnt3(A.filter(a=>a.fl===f)))).join('')}</div>${leg}`)}
- ${card('Возраст просрочек',ages.map(g=>`<div class="li"><span>${g.l}</span><b>${g.v?fm(g.v):'нет'}</b>${g.n?`<small>${g.n} ${pl(g.n,'договор','договора','договоров')}</small>`:''}</div>`).join(''))}
- ${card('Квартиры по числу комнат',`<div class="space-y-1.5">${rms.map(r=>sbar(r+' комн.',...cnt3(A.filter(a=>a.rooms===r)))).join('')}</div>${leg}`+`<h2 class="h2 mt-6 mb-1">Кто принимал платежи</h2>`+(mgl.length?mgl.map(([n,v])=>`<div class="li"><span>${esc(n)}</span><b>${fm(v)}</b></div>`).join(''):'<p class="note">Платежей пока нет.</p>'))}
+ ${card('Квартиры по числу комнат',`<div class="space-y-1.5">${rms.map(r=>sbar(r+' комн.',...cnt3(A.filter(a=>a.rooms===r)))).join('')}</div>${leg}`)}
+ ${card('Кто принимал платежи',(mgl.length?mgl.map(([n,v])=>`<div class="li"><span>${esc(n)}</span><b>${fm(v)}</b></div>`).join(''):'<p class="note">Платежей пока нет.</p>'))}
  ${mgrBlock()}</div>`}
 // ---------- реестры ----------
 const LMK='<div class="text-xs text-orange-300">сомони не зафиксированы</div>',LM=a=>loose(a)?LMK:'';
